@@ -1,0 +1,43 @@
+name: Deployment Information Simulator
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Select deployment environment
+        required: true
+        type: choice
+        options:
+          - development
+          - staging
+          - production
+
+env:
+  APP_NAME: learning-api
+
+jobs:
+  deployment-info:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display deployment information
+        env:
+          DEPLOY_ENV: ${{ inputs.environment }}
+          PROJECT_ID: ${{ vars.PROJECT_ID }}
+          MY_SECRET: ${{ secrets.DEMO_SECRET }}
+
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $DEPLOY_ENV"
+          echo "Project ID: $PROJECT_ID"
+          echo "Repository: ${{ github.repository }}"
+          echo "Triggered by: ${{ github.actor }}"
+
+          if [ -n "$MY_SECRET" ]; then
+            echo "Secret: Configured"
+          else
+            echo "Secret: Missing"
+            exit 1
+          fi
+
+          echo "Deployment simulation completed."
