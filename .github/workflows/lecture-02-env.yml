@@ -1,0 +1,23 @@
+name: Environment variables practice
+on:
+  workflow_dispatch:
+env:
+  cloud: my cloud
+  age: 50
+  greetings: Hello
+jobs:
+  variable-demo:
+    runs-on: ubuntu-latest
+    env:
+      GREETING: Hello
+    steps:
+    - name: print workflow variables names
+      run: echo "$cloud"
+    - name: show job level env variable
+      run: echo "$GREETING"
+    - name: showing my name
+      run: echo "$name"
+      env:
+        name: Kashif
+    - name: showing step level variable
+      run: echo"$name"
