@@ -18,6 +18,6 @@ jobs:
     - name: showing my name
       run: echo "$name"
       env:
-        name: Kashif
+        name1: Kashif
     - name: showing step level variable
-      run: echo"$name"
+      run: echo"$name1"
