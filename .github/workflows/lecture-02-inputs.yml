@@ -1,0 +1,27 @@
+name: Add Two numbers
+
+on:
+  workflow_dispatch:
+    inputs:
+      num1:
+        description: "First Number"
+        type: number
+        required: true
+        default: 0
+      num2:
+        description: "Second Number"
+        type: number
+        required: true
+        default: 0
+
+jobs:
+  add_numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add Two Numbers
+        env:
+          NUM1: ${{ inputs.num1 }}
+          NUM2: ${{ inputs.num2 }}
+        run: |
+          sum=$((NUM1 + NUM2))
+          echo "The sum of $NUM1 and $NUM2 is: $sum"
