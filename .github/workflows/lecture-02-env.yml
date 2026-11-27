@@ -24,5 +24,3 @@ jobs:
         env:
           USER_NAME: Kashif
         run: echo "$USER_NAME"
-      - name: Display configuration
-        run: echo "project ID is ${{vars.demo-project-123}}"
