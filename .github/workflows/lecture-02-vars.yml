@@ -1,0 +1,13 @@
+name: Configuration Variables Practice
+
+on:
+  workflow_dispatch:
+
+jobs:
+  config-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display configuration
+        run: |
+          echo "Project ID: ${{ vars.PROJECT_ID}}"
