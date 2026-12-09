@@ -5,4 +5,4 @@ on:
 
 jobs:
   call-reusable:
-    uses: https://github.com/mkashifsec/github-actions-basics/new/main/.github/workflows/reusable-test.yml@main   
+    uses: mkashifsec/github-actions-basics/.github/workflows/reusable-test.yml@main
