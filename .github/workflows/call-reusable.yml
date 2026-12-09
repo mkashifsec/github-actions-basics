@@ -1,0 +1,8 @@
+name: Main Workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  call-reusable:
+    uses: https://github.com/mkashifsec/github-actions-basics/new/main/.github/workflows/reusable-test.yml@main   
