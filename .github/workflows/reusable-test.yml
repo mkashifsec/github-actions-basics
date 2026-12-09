@@ -1,0 +1,15 @@
+name: Reuseable-workflows
+on:
+  workflow_call:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display Messages
+        run: echo "Hello from reusable workflow"
+      - name: Display Current User
+        run: echo "Current user is $(whoami)"
+      - name: Current working directory
+        run: echo "Current working directory is $(pwd)"
+      - name: Complete
+        run: echo "Reusable workflow executed successfully"
